@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pilingo – Infinite Pi</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    background:white; 
+    margin:20px; 
+    color:#222; 
+  }
+  h1 { margin-bottom:10px; }
+  #pi {
+    font-family: monospace;
+    font-size: 18px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-width: 900px;
+    height: 500px;
+    overflow-y: scroll;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background: #fafafa;
+  }
+</style>
+</head>
+<body>
+
+<h1>Pilingo – Infinite Pi Generator</h1>
+<p>It just generates pi digits forever.</p>
+<h2>The Stats</h2>
+<ul> 
+  <li><strong>Digits per second:</strong> ~3,000</li> 
+  <li><strong>Digits per minute:</strong> ~180,000</li> 
+  <li><strong>Digits per hour:</strong> ~10,800,000</li> 
+  <li><strong>Digits per year:</strong> ~94,608,000,000</li> 
+</ul>
+<p>It would take 1057 years to discover pi digits not discoved </p>
+<p>this varies from device to device but this is my stats</p>
+<h3>Pi:</h3>
+
+<div id="pi">3.</div>
+
+<script>
+
+let q = 1n, r = 0n, t = 1n, k = 1n, n = 3n, l = 3n;
+const piDiv = document.getElementById("pi");
+
+function nextDigit() {
+  if (4n*q + r - t < n*t) {
+    let digit = n;
+    let nr = 10n * (r - n*t);
+    n = (10n * (3n*q + r)) / t - 10n*n;
+    q *= 10n;
+    r = nr;
+    return digit.toString();
+  } else {
+    let nr = (2n*q + r) * l;
+    let nn = (q*(7n*k) + 2n + r*l) / (t*l);
+    q *= k;
+    t *= l;
+    l += 2n;
+    k += 1n;
+    r = nr;
+    n = nn;
+    return nextDigit();
+  }
+}
+
+
+function generateBatch() {
+  let out = "";
+  for (let i = 0; i < 50; i++) {
+    out += nextDigit();
+  }
+
+  piDiv.textContent += out;
+
+  if (piDiv.scrollTop + piDiv.clientHeight >= piDiv.scrollHeight - 20) {
+    piDiv.scrollTop = piDiv.scrollHeight;
+  }
+
+  requestAnimationFrame(generateBatch);
+}
+
+requestAnimationFrame(generateBatch);
+</script>
+
+</body>
+</html>
